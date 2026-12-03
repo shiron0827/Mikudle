@@ -31,8 +31,8 @@ function Mikudle() {
     const [playing, setPlaying] = useState(false);
     const [progress, setProgress] = useState(0);
     const [loaded, setLoaded] = useState(false);
+    const [loadingFadingOut, setLoadingFadingOut] = useState(false);
     const [song, setSong] = useState<Song | null>(null);
-    const [loading, setLoading] = useState(true);
     const [won, setWon] = useState(false);
 
     const [introOpen, setIntroOpen] = useState(true);
@@ -101,7 +101,6 @@ function Mikudle() {
     useEffect(() => {
         if(init.current) return;
         init.current = true;
-        setLoading(true);
         LoadData();
         async function LoadSong() {
             await engineRef.current.addTrack(`${import.meta.env.BASE_URL}songs/today/fullsong_(Drums)_htdemucs_ft.mp3`);
@@ -110,14 +109,12 @@ function Mikudle() {
             await engineRef.current.addTrack(`${import.meta.env.BASE_URL}songs/today/fullsong_(Vocals)_htdemucs_ft.mp3`);
             ToggleTrack(0, true);
 
-            setLoaded(true);
+            setLoadingFadingOut(true);
+            setTimeout(() => {
+                setLoaded(true);
+            }, 500);
         }
-        try {
-            LoadSong();
-        }
-        finally {
-            setLoading(false);
-        }
+        LoadSong();
     }, []);
 
     useEffect(() => {
@@ -197,8 +194,8 @@ function Mikudle() {
                     <h1 className="mikudle-title">Mikudle</h1>
                 </section>
 
-                {loading && (
-                    <Loading></Loading>
+                {!loaded && (
+                    <Loading isFadingOut={loadingFadingOut}/>
                 )}
 
                 <section className="guesses-parent">            
