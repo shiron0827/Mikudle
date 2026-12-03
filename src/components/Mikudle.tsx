@@ -10,6 +10,7 @@ import { CgPlayButtonO } from "react-icons/cg";
 import { IoVolumeHigh, IoVolumeLowSharp, IoVolumeMedium, IoVolumeOff } from "react-icons/io5";
 import Popup from './Popup';
 import IntroPopup from './IntroPopup';
+import Loading from './Loading';
 
 interface Song {
     songId: number;
@@ -31,7 +32,7 @@ function Mikudle() {
     const [progress, setProgress] = useState(0);
     const [loaded, setLoaded] = useState(false);
     const [song, setSong] = useState<Song | null>(null);
-    //const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState(true);
     const [won, setWon] = useState(false);
 
     const [introOpen, setIntroOpen] = useState(true);
@@ -112,6 +113,7 @@ function Mikudle() {
         }
 
         LoadSong();
+        setLoading(false);
     }, []);
 
     useEffect(() => {
@@ -190,6 +192,11 @@ function Mikudle() {
                 <section className="top-bar">
                     <h1 className="mikudle-title">Mikudle</h1>
                 </section>
+
+                {loading && (
+                    <Loading></Loading>
+                )}
+
                 <section className="guesses-parent">            
                     <button className="guess-box-neutral" 
                         onClick = {() => ToggleTrack(0)}
