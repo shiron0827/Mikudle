@@ -101,6 +101,7 @@ function Mikudle() {
     useEffect(() => {
         if(init.current) return;
         init.current = true;
+        setLoading(true);
         LoadData();
         async function LoadSong() {
             await engineRef.current.addTrack(`${import.meta.env.BASE_URL}songs/today/fullsong_(Drums)_htdemucs_ft.mp3`);
