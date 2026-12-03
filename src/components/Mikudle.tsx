@@ -112,9 +112,12 @@ function Mikudle() {
 
             setLoaded(true);
         }
-
-        LoadSong();
-        setLoading(false);
+        try {
+            LoadSong();
+        }
+        finally {
+            setLoading(false);
+        }
     }, []);
 
     useEffect(() => {
