@@ -7,6 +7,11 @@ def chooseSong(selectionCount = 50):
     year = random.randint(2010, datetime.now().year)
     yearAfter = year + 1
 
+    headers = {
+        "User-Agent": "Mikudle/1.0",
+        "Accept": "application/json",
+    }
+
     params = {
         "songTypes": "Original Song",
 
@@ -24,9 +29,10 @@ def chooseSong(selectionCount = 50):
         "lang": "Default"
     }
 
-    response = requests.get("https://vocadb.net/api/songs", params=params)
+    response = requests.get("https://vocadb.net/api/songs", params=params, headers=headers, timeout=15)
 
     print(response.status_code)
+    print(response.text[:1000])
 
     if response.status_code == 200:
         data = response.json()
