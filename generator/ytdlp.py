@@ -25,11 +25,11 @@ def downloadMp3(url: str) -> str:
         "verbose": True,
     }
 
-    if runner_temp:
-        cookie_file = os.path.join(runner_temp, "cookies.txt")
+#    if runner_temp:
+#        cookie_file = os.path.join(runner_temp, "cookies.txt")
 
-        if os.path.isfile(cookie_file):
-            opts["cookiefile"] = cookie_file
+#        if os.path.isfile(cookie_file):
+#            opts["cookiefile"] = cookie_file
 
     with yt_dlp.YoutubeDL(opts) as ydl:  # type: ignore
         info = ydl.extract_info(url, download=True)
